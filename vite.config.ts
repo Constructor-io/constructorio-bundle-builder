@@ -15,13 +15,13 @@ const bundleConfigs: Record<
   }
 > = {
   plp: {
-    entry: resolve(__dirname, "src/cio-plp/index.tsx"),
+    entry: resolve(import.meta.dirname, "src/cio-plp/index.tsx"),
     // Expose CioPlp globally in the window object
     name: "CioPlp",
     fileName: "custom-cio-plp",
     outDir: "dist/cio-plp",
     styleId: "cio-plp-styles",
-    root: resolve(__dirname, "src/cio-plp"),
+    root: resolve(import.meta.dirname, "src/cio-plp"),
   },
 };
 
@@ -41,8 +41,8 @@ export default defineConfig(({ command }) => {
     resolve: {
       dedupe: ["react", "react-dom"],
       alias: {
-        react: resolve(__dirname, "node_modules/react"),
-        "react-dom": resolve(__dirname, "node_modules/react-dom"),
+        react: resolve(import.meta.dirname, "node_modules/react"),
+        "react-dom": resolve(import.meta.dirname, "node_modules/react-dom"),
       },
     },
   };
